@@ -5493,12 +5493,14 @@ function esS(k, v) { try { localStorage.setItem('es:' + k, v); } catch (e) {} }
 // 07/12 : couleurs du Jeûne de la Vierge (bleu ciel, blanc), proposées sur la carte de la période
 const ES_VIERGE = {
   actuel: {c:['#2a49b8', '#081038']},
-  ciel: {c:['#8cc6ef', '#2a5f9c'], ink:'#ffffff', tag:'#3f86c8'},
-  azur: {c:['#4fa3e3', '#123e78'], tag:'#2f86d0'},
-  nuee: {c:['#ffffff', '#a9cdef'], ink:'#1b3a66', light:true, tag:'#5f9fd8'},
-  blancor: {c:['#f7fafd', '#bcd8f1'], ink:'#7e420c', light:true, tag:'#5f9fd8'}
+  nuit: {c:['#bfe0f7', '#1d3f7a'], tag:'#3f78c0'},
+  marial: {c:['#f4f8fc', '#2a5fae'], tag:'#3a6fc0'},
+  ciel: {c:['#7cc0ee', '#1f6fb8'], tag:'#3f8ed0'},
+  lapis: {c:['#5fb0e8', '#13306e'], tag:'#2f7cc8'},
+  nuee: {c:['#e6f2fb', '#4a86c8'], tag:'#4a86c8'},
+  argent: {c:['#a9d4f2', '#5a7fa8'], tag:'#5a8fc0'}
 };
-function esVierge() { const P = PERIODS.assomption, V = ES_VIERGE[esG('vierge', 'actuel')] || ES_VIERGE.actuel; P.c = V.c; P.ink = V.ink; P.light = V.light; P.tag = V.tag; }
+function esVierge() { const P = PERIODS.assomption, V = ES_VIERGE[esG('vierge', 'nuit')] || ES_VIERGE.actuel; P.c = V.c; P.ink = V.ink; P.light = V.light; P.tag = V.tag; }
 esVierge();
 var esEnt = '';   // liturgies entières dépliées : '' | 'tout' | 'basile' | 'gregoire' | 'cyrille'
 const ES_DEMO = ['tenthinou-kiahk-draveil', 'omonogenis', 'aspasmos-watos-careme-ayad', 'evlogimenos', 'agios-gregorien-abraham', 'meghalo-ayad', 'ontos-villejuif', 'atai-parthenos-villejuif'];
@@ -5676,8 +5678,8 @@ applyTheme();
 
 /* ---------- la feuille « Essais » : seulement ce qui reste à choisir ---------- */
 const ES_CHOIX = [
-  ['27', 'Couleurs du Jeûne de la Vierge', 'vierge', 'actuel', [['actuel', 'Actuelles (bleu roi)'], ['ciel', 'Bleu ciel'], ['azur', 'Azur'], ['nuee', 'Blanc et ciel'], ['blancor', 'Blanc, ciel et or']],
-    'La carte de la période, son étiquette et le lecteur de ses chants. Bleu ciel : ciel clair vers bleu marial, lettres blanches. Azur : bleu vif et profond. Blanc et ciel : carte claire (comme la Résurrection), lettres bleu nuit. Blanc, ciel et or : la même, lettres dorées.'],
+  ['27', 'Couleurs du Jeûne de la Vierge', 'vierge', 'nuit', [['nuit', '1 · Ciel et nuit'], ['marial', '2 · Blanc et bleu marial'], ['ciel', '3 · Bleu ciel'], ['lapis', '4 · Azur et lapis'], ['nuee', '5 · Nuée'], ['argent', '6 · Ciel et argent'], ['actuel', 'Actuelles (bleu roi)']],
+    'Écriture blanche partout, deux couleurs qui se fondent comme Kiahk : clair en haut à gauche, foncé en bas à droite. Le choix emmène à la carte dans Périodes.'],
   ['2', 'Vos plus écoutés', 'top', 'cartes', [['cartes', 'Cartes numérotées'], ['liste', 'Top 5 en liste'], ['biblio', 'Dans Bibliothèque']],
     'Compté sur chaque iPhone (30 s d’écoute au moins), rien n’est partagé. Tant que cette page n’a pas d’écoutes, des exemples s’affichent.'],
   ['2', 'Autres rubriques', 'rub', 'jour', [['jour', 'Chant du jour'], ['jamais', 'Pas encore écoutés'], ['deux', 'Les deux'], ['aucune', 'Aucune']],
