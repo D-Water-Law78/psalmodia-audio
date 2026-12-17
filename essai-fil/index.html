@@ -2173,8 +2173,8 @@ const tasOk = a => (a || []).filter(id => TR[id] && (tasPer === 'kiahk') === est
 const tasIds = (s, j = tasJour) => s[1] === 'psa' ? tasOk([...(PSA[j] || []), ...PSA.fete]) : s[1] === 'the' ? tasOk(THE[j]) : tasOk(s[5]);
 const tasAll = s => s[1] === 'psa' ? tasOk([].concat(...Object.values(PSA))) : s[1] === 'the' ? tasOk([].concat(...Object.values(THE))) : tasOk(s[5]);
 const tasSoir = () => TASS.map(s => tasIds(s)[0]).filter(Boolean);   // toute la louange du jour : une version par étape
-// couleurs : bleu nuit → violet → cuivre → or (1re palette, cran 1, choisie le 29/11)
-const TAS_DEG = [[0, [35, 54, 127]], [.45, [99, 64, 142]], [.75, [190, 112, 62]], [1, [236, 179, 80]]];
+// couleurs : bleu nuit → violet → cuivre → or (1re palette, cran 1, choisie le 29/11) ; 17/12 : « un peu plus vive » (avant : [35,54,127] [99,64,142] [190,112,62] [236,179,80])
+const TAS_DEG = [[0, [28, 52, 143]], [.45, [104, 60, 158]], [.75, [206, 118, 61]], [1, [250, 183, 66]]];
 const tasRGB = t => { t = Math.max(0, Math.min(1, t)); let k = 1; while (k < TAS_DEG.length - 1 && TAS_DEG[k][0] < t) k++; const [t0, a] = TAS_DEG[k - 1], [t1, b] = TAS_DEG[k], f = (t - t0) / (t1 - t0 || 1); return a.map((v, j) => v + (b[j] - v) * f); };
 const tasPt = (t, d = 0) => `rgb(${tasRGB(t).map(v => Math.round(v * (1 - d))).join(',')})`;
 // 1re lettre des étiquettes en Avva Marcos (comme ltEtape) ; chiffres 1-4 dessinés dans son style (tools/lettrines_chiffres.py)
@@ -2303,7 +2303,7 @@ function renderHome() {
   <div class="sh"><button class="shl" data-act="open" data-type="recent" data-id="all"><h2>Reprendre</h2>${ic('chev', 18)}</button><button data-act="open" data-type="recent" data-id="all">Tout voir</button></div>
   <div class="hscroll">${recentIds().map((id, i) => { const t = TR[id], c = CH[t.ch];   // 16/12 (essai 24 choisi) : période en pastille, photo du chantre dans le coin, chantre en dessous
     return `<button class="card repc" data-act="play" data-list="recent" data-i="${i}">${(T => `<span class="rart${T.length > 1 ? ' has2' : ''}">${trArt(t, 'md')}${c && c.img ? `<img class="rmed" src="${c.img}" alt="">` : ''}<span class="rtag">${T[0] || ''}</span>${T.length > 1 ? `<span class="rtag rtb">${T.slice(1).join('')}</span>` : ''}</span>`)(perTagsL(t))}<div class="c1 ell">${titleTop(t)}</div><div class="c2 ell">${esc(chName(t)) || titleSub(t)}</div></button>`; }).join('')}</div>
-  <div class="sh"><button class="shl" data-act="open" data-type="chanters" data-id="all"><h2>${chVos() ? 'Retrouvez :' : 'Chantres'}</h2>${ic('chev', 18)}</button><button data-act="open" data-type="chanters" data-id="all">Tout voir</button></div>
+  <div class="sh"><button class="shl" data-act="open" data-type="chanters" data-id="all"><h2>Retrouvez :</h2>${ic('chev', 18)}</button><button data-act="open" data-type="chanters" data-id="all">Tout voir</button></div>
   <div class="hscroll">${chOrdre().map(([id, c]) => `<button class="chan" data-act="open" data-type="chanter" data-id="${id}">${avHTML(c)}<span>${esc(c.name)}</span></button>`).join('')}</div>
   <div class="sh"><h2>Offices et collections</h2></div>
   <div class="chips">${chipsHTML()}</div>
@@ -2680,7 +2680,7 @@ function renderDetail(it) {
   if (it.type === 'etliv') return renderEtLivre(it.id);
   if (it.type === 'settings') return renderSettings();
   if (it.type === 'chanters') {
-    return `<div class="bar"><button class="backb" data-act="back">${ic('back')}Retour</button></div><h1>${chTri() === 'vos' ? 'Retrouvez :' : 'Chantres'}</h1>
+    return `<div class="bar"><button class="backb" data-act="back">${ic('back')}Retour</button></div><h1>Retrouvez :</h1>
     <div class="chtri" role="group" aria-label="Trier les chantres"><button class="${chTri() === 'vos' ? 'on' : ''}" data-act="chtri" data-v="vos">${ic('heart', 15)}Favoris et plus écoutés</button><button class="${chTri() === 'alpha' ? 'on' : ''}" data-act="chtri" data-v="alpha">A → Z</button></div>
     ${chTri() === 'vos' ? '<p class="lead">Tes favoris d’abord (cœur sur la page d’un chantre), puis ceux que tu écoutes le plus, puis tous les autres.</p>' : ''}
     <div class="chgrid">${chOrdre().map(([id, c]) => { const n = listIds('chanter:' + id).length; return `<button class="chan" data-act="open" data-type="chanter" data-id="${id}">${avHTML(c)}<span>${esc(c.name)}</span><small>${n} chant${n > 1 ? 's' : ''}</small></button>`; }).join('')}</div>`;
@@ -6587,18 +6587,7 @@ render();
 /* 16/12 : essais 41 (barre de pastilles sobre) et 42 (lueur en haut de page) retirés : lueur « plus douce » choisie → vraie appli ; code dans essai-41-42-16-12.js */
 
 
-/* ---------- 43 (17/12, 22 h 30) : Louange de Minuit plus vive
-   mêmes teintes (bleu nuit → violet → cuivre → or), couleurs plus saturées, un peu plus lumineuses ; 3 crans.
-   Vaut pour toute la rubrique : étiquette ronde du haut, carte « Louange de Minuit », fil des étapes, carte de l'étape. ---------- */
-const ES_T43 = {actuelle: [[35, 54, 127], [99, 64, 142], [190, 112, 62], [236, 179, 80]],
-  c1: [[28, 52, 143], [104, 60, 158], [206, 118, 61], [250, 183, 66]],
-  c2: [[21, 50, 161], [109, 56, 175], [220, 124, 62], [255, 184, 61]],
-  c3: [[11, 46, 180], [114, 50, 193], [232, 130, 65], [255, 184, 61]]};
-render = (o => function (k) { const p = ES_T43[esG('t43', 'actuelle')] || ES_T43.actuelle; p.forEach((c, i) => { TAS_DEG[i][1] = c; }); o(k); })(render);
-ES_CHOIX.unshift(['43', 'Louange de Minuit : couleurs plus vives', 't43', 'actuelle', [['actuelle', 'Actuelle'], ['c1', 'Un peu plus vive'], ['c2', 'Plus vive'], ['c3', 'Très vive']],
-  'Mêmes couleurs (bleu nuit, violet, cuivre, or), seulement plus franches et un peu plus lumineuses, cran par cran. Change l’étiquette ronde du haut, la carte « Louange de Minuit », le fil des étapes et la carte de l’étape.']);
-esGo = (o => function (k, v) { if (k === 't43') { closeSheet(); S.univ = 'tasbeha'; S.route = {tab: 'home', stack: []}; render(); scrollTo({top: 0}); return; } return o(k, v); })(esGo);
-render();
+/* 17/12 : essai 43 (Louange de Minuit plus vive) : « Un peu plus vive » choisi → vraie appli ; code dans essai-43-17-12.js */
 
 })();
 </script>
